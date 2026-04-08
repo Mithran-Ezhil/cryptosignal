@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: dim_coin
+    description: "One row per coin with descriptive attributes"
+    columns:
+      - name: coin_id
+        description: "CoinGecko identifier"
+        tests:
+          - unique
+          - not_null
+      - name: symbol
+        tests:
+          - not_null
+
+  - name: dim_date
+    description: "One row per date with time attributes"
+    columns:
+      - name: date_day
+        tests:
+          - unique
+          - not_null
+
+  - name: fct_daily_prices
+    description: "Daily prices with returns and volatility per coin"
+    columns:
+      - name: coin_id
+        tests:
+          - not_null
+      - name: price_date
+        tests:
+          - not_null
+      - name: close_price
+        tests:
+          - not_null
+
+  - name: fct_sentiment
+    description: "Daily Fear & Greed joined with BTC price data"
+    columns:
+      - name: score_date
+        tests:
+          - unique
+          - not_null
+      - name: score
+        tests:
+          - not_null

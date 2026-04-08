@@ -1,0 +1,13 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+delta_lake/
+logs/
+target/
+dbt_packages/
+.dbt/
+*.log
+metastore_db/
+spark-warehouse/
+derby.log

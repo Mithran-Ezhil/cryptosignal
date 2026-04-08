@@ -1,0 +1,34 @@
+version: 2
+
+sources:
+  - name: raw
+    database: cryptosignal
+    schema: raw
+    tables:
+      - name: coingecko_ohlcv
+        description: "Daily OHLCV data from CoinGecko API"
+        columns:
+          - name: coin_id
+            description: "CoinGecko coin identifier"
+          - name: price_date
+            description: "Date of the price data"
+          - name: close_price
+            description: "Closing price in USD"
+          - name: volume_usd
+            description: "24h trading volume in USD"
+          - name: market_cap_usd
+            description: "Market cap in USD"
+          - name: ingested_at
+            description: "When this row was loaded by Airflow"
+
+      - name: fear_greed_index
+        description: "Daily Fear & Greed index from alternative.me"
+        columns:
+          - name: score_date
+            description: "Date of the sentiment score"
+          - name: score
+            description: "Fear & Greed score 0-100"
+          - name: score_label
+            description: "Human readable label e.g. Extreme Fear"
+          - name: ingested_at
+            description: "When this row was loaded by Airflow"
