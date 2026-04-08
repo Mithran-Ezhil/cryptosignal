@@ -6,7 +6,7 @@ The real-time side ingests live trades from Coinbase, detects volume anomalies i
 
 ## Architecture
 
-![CryptoSignal Architecture](docs/architecture.png)
+![CryptoSignal Architecture](architecture.png)
 
 The platform runs as two parallel pipelines sharing the same domain — crypto market data — but operating at different speeds. The streaming layer catches what's unusual in the moment. The batch layer explains why it happened historically.
 
